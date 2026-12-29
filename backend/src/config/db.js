@@ -1,6 +1,7 @@
+
 const { Pool } = require("pg");
 
-// Create a connection pool
+// Create a PostgreSQL connection pool
 const pool = new Pool({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
@@ -9,15 +10,15 @@ const pool = new Pool({
     password: process.env.DB_PASSWORD,
 });
 
-// Check database connection
-pool.connect()
-    .then((client) => {
+// Check whether PostgreSQL is reachable
+const connectDB = async () => {
+    try {
+        await pool.query("SELECT 1");
         console.log("PostgreSQL connected successfully!");
-
-        client.release();
-    })
-    .catch((error) => {
+    } catch (error) {
         console.error("PostgreSQL connection failed:", error.message);
-    });
+        throw error;
+    }
+};
 
-module.exports = pool;
+module.exports = { pool, connectDB };
