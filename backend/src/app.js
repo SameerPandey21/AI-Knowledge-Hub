@@ -4,6 +4,7 @@ const cors = require("cors");
 
 const authRoutes = require("./routes/authRoutes");
 const organizationRoutes = require("./routes/organizationRoutes");
+const documentRoutes = require("./routes/documentRoutes");
 
 const app = express();
 
@@ -15,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/organizations", organizationRoutes);
-
+app.use("/api/documents", documentRoutes);
 // Health check
 app.get("/", (req, res) => {
     res.status(200).json({
